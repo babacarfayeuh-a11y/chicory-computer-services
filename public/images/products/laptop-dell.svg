@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" fill="none">
+  <rect width="600" height="380" fill="#0F172A"/>
+  <circle cx="480" cy="90" r="120" fill="#06B6D4" fill-opacity="0.18"/>
+  <rect x="135" y="70" width="330" height="200" rx="14" fill="#1E293B" stroke="#06B6D4" stroke-width="4"/>
+  <rect x="155" y="90" width="290" height="160" rx="6" fill="#0B1220"/>
+  <path d="M95 282h410l-26 28H121l-26-28z" fill="#94A3B8"/>
+  <text x="300" y="165" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="24" font-weight="800">DELL LATITUDE 5530</text>
+  <text x="300" y="195" text-anchor="middle" fill="#22D3EE" font-family="Segoe UI, sans-serif" font-size="16">15.6" FHD • Core i5 • Garantie 12M</text>
+</svg>

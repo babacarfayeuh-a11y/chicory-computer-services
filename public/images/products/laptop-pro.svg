@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" fill="none">
+  <defs><linearGradient id="g1" x1="0" y1="0" x2="600" y2="380"><stop stop-color="#0B1220"/><stop offset="1" stop-color="#1E3A8A"/></linearGradient></defs>
+  <rect width="600" height="380" fill="url(#g1)"/>
+  <rect x="130" y="65" width="340" height="205" rx="14" fill="#0F172A" stroke="#60A5FA" stroke-width="4"/>
+  <rect x="148" y="83" width="304" height="169" rx="8" fill="#1E293B"/>
+  <path d="M90 282h420l-28 30H118l-28-30z" fill="#CBD5E1"/>
+  <rect x="255" y="289" width="90" height="8" rx="4" fill="#64748B"/>
+  <text x="300" y="165" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="24" font-weight="800">HP ELITEBOOK PRO</text>
+  <text x="300" y="196" text-anchor="middle" fill="#38BDF8" font-family="Segoe UI, sans-serif" font-size="16">Core i7 • 16 Go • 512 Go SSD</text>
+</svg>
