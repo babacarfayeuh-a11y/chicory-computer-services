@@ -1,0 +1,56 @@
+services:
+  - type: web
+    name: chicory-computer-services
+    runtime: php
+    plan: free
+    buildCommand: ./build.sh
+    startCommand: php artisan serve --host=0.0.0.0 --port=$PORT
+    envVars:
+      - key: APP_NAME
+        value: "Chicory Computer Services"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: APP_KEY
+        generateValue: true
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_HOST
+        fromDatabase:
+          name: chicory-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: chicory-db
+          property: port
+      - key: DB_DATABASE
+        fromDatabase:
+          name: chicory-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: chicory-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: chicory-db
+          property: password
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: database
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: error
+      - key: FILESYSTEM_DISK
+        value: local
+
+databases:
+  - name: chicory-db
+    plan: free
+    databaseName: chicory_computer_service
+    user: chicory_user
