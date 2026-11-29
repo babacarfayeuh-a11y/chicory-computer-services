@@ -9,14 +9,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('utilisateurs', function (Blueprint $table) {
-            $table->string('nom')->default('');
-            $table->string('prenom')->default('');
-            $table->string('telephone', 40)->nullable();
-            $table->string('adresse')->nullable();
-            $table->string('google_id')->nullable()->unique();
-            $table->string('avatar')->nullable();
-            $table->string('role', 30)->default('user');
-            $table->boolean('is_blocked')->default(false);
+            $table->string('nom')->after('id')->default('');
+            $table->string('prenom')->after('nom')->default('');
+            $table->string('telephone', 40)->nullable()->after('email');
+            $table->string('adresse')->nullable()->after('telephone');
+            $table->string('google_id')->nullable()->unique()->after('adresse');
+            $table->string('avatar')->nullable()->after('google_id');
+            $table->string('role', 30)->default('user')->after('avatar');
+            $table->boolean('is_blocked')->default(false)->after('role');
             $table->string('password')->nullable()->change();
         });
     }

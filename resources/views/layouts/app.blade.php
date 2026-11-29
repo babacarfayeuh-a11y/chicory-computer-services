@@ -20,12 +20,12 @@
                     <span>📍</span>
                     <span>{{ $siteSettings->address ?? 'En face Djolof Chicken Keur Massar' }}</span>
                 </a>
-                <span class="topbar-pill">🕒 {{ $siteSettings->opening_hours ?? 'Lun - Sam : 08h30 - 19h00' }}</span>
+                <span class="topbar-pill">🕒 {{ $siteSettings->opening_hours ?? 'Lun - Sam : 9h30 - 19h00' }}</span>
             </div>
             <div class="topbar-right">
                 <a href="{{ $telHref }}" class="topbar-pill" title="Appeler directement">
                     <span>📞</span>
-                    <strong>{{ $siteSettings->phone_call ?? '+221 77 000 00 00' }}</strong>
+                    <strong>{{ $siteSettings->phone_call ?? '+221 77 545 05 32' }}</strong>
                 </a>
                 <a href="https://wa.me/{{ $waDigits }}" target="_blank" rel="noopener" class="topbar-pill" title="Contacter sur WhatsApp">
                     <span>💬</span>
