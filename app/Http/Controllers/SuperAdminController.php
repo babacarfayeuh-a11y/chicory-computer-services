@@ -13,6 +13,7 @@ use App\Services\NotificationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\View\View;
 
@@ -146,6 +147,8 @@ class SuperAdminController extends Controller
         } else {
             SiteSetting::create($validated);
         }
+
+        Cache::forget('ccs_site_settings');
 
         NotificationService::logAdminAction(
             Auth::user(),
