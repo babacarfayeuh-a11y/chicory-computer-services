@@ -6,8 +6,16 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="theme-color" content="#1557c0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="CCS">
+    <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('icons/icon-180.png') }}">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('icons/icon-192.png') }}">
     <title>@yield('title', 'Chicory Computer Service — Vente, Réparation & Garantie')</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
@@ -179,6 +187,52 @@
             </div>
         </div>
     </footer>
+
+    <!-- Bannière installation application mobile (Android / iOS) -->
+    <div id="pwaInstallBanner" class="pwa-install-banner" hidden>
+        <div class="pwa-install-info">
+            <img src="{{ asset('icons/icon-192.png') }}" alt="CCS" class="pwa-install-icon">
+            <div>
+                <strong>Installer l'application CCS</strong>
+                <div id="pwaInstallText" class="pwa-install-sub">Accès rapide comme une app Android &amp; iPhone</div>
+            </div>
+        </div>
+        <div class="pwa-install-actions">
+            <button type="button" id="pwaInstallBtn" class="btn btn-primary btn-sm">Installer</button>
+            <button type="button" id="pwaDismissBtn" class="pwa-dismiss-btn" aria-label="Fermer">✕</button>
+        </div>
+    </div>
+
+    <!-- Barre de navigation type application mobile (Android / iOS) -->
+    <nav class="mobile-app-bar" aria-label="Navigation mobile">
+        <a href="{{ route('home') }}" class="mobile-tab {{ request()->routeIs('home') ? 'active' : '' }}">
+            <span class="mobile-tab-ico">🏠</span>
+            <span>Accueil</span>
+        </a>
+        <a href="{{ route('products.index') }}" class="mobile-tab {{ request()->routeIs('products.*') ? 'active' : '' }}">
+            <span class="mobile-tab-ico">🛒</span>
+            <span>Produits</span>
+        </a>
+        <a href="{{ route('repairs.create') }}" class="mobile-tab {{ request()->routeIs('repairs.*') ? 'active' : '' }}">
+            <span class="mobile-tab-ico">🔧</span>
+            <span>Réparer</span>
+        </a>
+        <a href="{{ route('warranties.create') }}" class="mobile-tab {{ request()->routeIs('warranties.*') ? 'active' : '' }}">
+            <span class="mobile-tab-ico">🛡️</span>
+            <span>Garantie</span>
+        </a>
+        @auth
+            <a href="{{ auth()->user()->isStaff() ? route('admin.dashboard') : route('client.dashboard') }}" class="mobile-tab {{ request()->routeIs('client.*', 'admin.*', 'super-admin.*') ? 'active' : '' }}">
+                <span class="mobile-tab-ico">👤</span>
+                <span>{{ auth()->user()->isStaff() ? 'Admin' : 'Espace' }}</span>
+            </a>
+        @else
+            <a href="{{ route('login') }}" class="mobile-tab {{ request()->routeIs('login', 'register') ? 'active' : '' }}">
+                <span class="mobile-tab-ico">👤</span>
+                <span>Compte</span>
+            </a>
+        @endauth
+    </nav>
 
     <script src="{{ asset('js/app.js') }}"></script>
 </body>

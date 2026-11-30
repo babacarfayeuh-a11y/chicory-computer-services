@@ -99,4 +99,53 @@ document.addEventListener('DOMContentLoaded', () => {
             if (e.target === backdrop) backdrop.classList.remove('open');
         });
     });
+
+    // Enregistrement Service Worker PWA (Android & iOS)
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+
+    // Bannière d'installation Android & iOS
+    const installBanner = document.getElementById('pwaInstallBanner');
+    const installBtn = document.getElementById('pwaInstallBtn');
+    const dismissBtn = document.getElementById('pwaDismissBtn');
+    const installText = document.getElementById('pwaInstallText');
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+    let deferredPrompt = null;
+
+    if (!isStandalone && installBanner && !localStorage.getItem('ccs_pwa_dismissed')) {
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            installBanner.hidden = false;
+        });
+
+        if (isIos) {
+            if (installText) {
+                installText.textContent = 'Appuyez sur Partager (⬆️) puis « Sur l\'écran d\'accueil »';
+            }
+            if (installBtn) {
+                installBtn.style.display = 'none';
+            }
+            installBanner.hidden = false;
+        }
+    }
+
+    if (installBtn) {
+        installBtn.addEventListener('click', async () => {
+            if (!deferredPrompt) return;
+            deferredPrompt.prompt();
+            await deferredPrompt.userChoice;
+            deferredPrompt = null;
+            if (installBanner) installBanner.hidden = true;
+        });
+    }
+
+    if (dismissBtn && installBanner) {
+        dismissBtn.addEventListener('click', () => {
+            installBanner.hidden = true;
+            localStorage.setItem('ccs_pwa_dismissed', '1');
+        });
+    }
 });
