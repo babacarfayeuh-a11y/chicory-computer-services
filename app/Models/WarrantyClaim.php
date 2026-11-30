@@ -61,7 +61,7 @@ class WarrantyClaim extends Model
 
     public function getInvoiceUrlAttribute(): string
     {
-        if (Str::startsWith($this->invoice_photo_path, ['http://', 'https://', '/'])) {
+        if (Str::startsWith($this->invoice_photo_path, ['http://', 'https://', '/', 'data:'])) {
             return $this->invoice_photo_path;
         }
 

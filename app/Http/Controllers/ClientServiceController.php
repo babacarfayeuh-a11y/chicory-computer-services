@@ -8,6 +8,7 @@ use App\Models\Product;
 use App\Models\RepairAppointment;
 use App\Models\UserNotification;
 use App\Models\WarrantyClaim;
+use App\Services\ImageDataUriService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -136,7 +137,7 @@ class ClientServiceController extends Controller
             'invoice_photo.required' => 'La photo de la facture est obligatoire.',
         ]);
 
-        $path = $request->file('invoice_photo')->store('invoices', 'public');
+        $path = ImageDataUriService::toDataUri($request->file('invoice_photo'), 1200, 82);
 
         $claim = WarrantyClaim::create([
             'reference' => 'GAR-' . now()->format('Ymd') . '-' . strtoupper(Str::random(4)),

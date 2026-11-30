@@ -9,6 +9,7 @@ use App\Models\RepairAppointment;
 use App\Models\User;
 use App\Models\Visitor;
 use App\Models\WarrantyClaim;
+use App\Services\ImageDataUriService;
 use App\Services\NotificationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -406,7 +407,7 @@ class AdminController extends Controller
         $name = $product->name;
         $id = $product->id;
 
-        if ($product->image_path && ! Str::startsWith($product->image_path, ['http://', 'https://', '/'])) {
+        if ($product->image_path && ! Str::startsWith($product->image_path, ['http://', 'https://', '/', 'data:'])) {
             Storage::disk('public')->delete($product->image_path);
         }
 
@@ -493,11 +494,11 @@ class AdminController extends Controller
     private function resolveProductImage(Request $request, ?string $currentPath): ?string
     {
         if ($request->hasFile('image_file')) {
-            if ($currentPath && ! Str::startsWith($currentPath, ['http://', 'https://', '/'])) {
+            if ($currentPath && ! Str::startsWith($currentPath, ['http://', 'https://', '/', 'data:'])) {
                 Storage::disk('public')->delete($currentPath);
             }
 
-            return $request->file('image_file')->store('products', 'public');
+            return ImageDataUriService::toDataUri($request->file('image_file'));
         }
 
         if ($request->filled('image_url')) {

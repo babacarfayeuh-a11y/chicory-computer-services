@@ -168,7 +168,7 @@ class ChicoryCahierDesChargesTest extends TestCase
         ])->assertRedirect(route('client.dashboard'));
 
         $claim = WarrantyClaim::query()->firstOrFail();
-        Storage::disk('public')->assertExists($claim->invoice_photo_path);
+        $this->assertStringStartsWith('data:image/', $claim->invoice_photo_path);
 
         // Refus -> message exact du cahier des charges
         $this->actingAs($admin)->patch(route('admin.warranties.status', $claim), [

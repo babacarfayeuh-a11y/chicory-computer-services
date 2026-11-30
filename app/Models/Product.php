@@ -72,7 +72,7 @@ class Product extends Model
             return asset('images/product-placeholder.svg');
         }
 
-        if (Str::startsWith($this->image_path, ['http://', 'https://', '/'])) {
+        if (Str::startsWith($this->image_path, ['http://', 'https://', '/', 'data:'])) {
             return $this->image_path;
         }
 
