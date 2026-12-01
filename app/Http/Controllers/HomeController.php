@@ -14,7 +14,6 @@ class HomeController extends Controller
             ->where('is_active', true)
             ->orderByDesc('is_featured')
             ->latest()
-            ->limit(6)
             ->get();
 
         $categories = Product::query()
