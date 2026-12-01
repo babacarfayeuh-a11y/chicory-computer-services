@@ -35,10 +35,39 @@ class SiteSetting extends Model
             'phone_call' => '+221 77 000 00 00',
             'whatsapp_number' => '221770000000',
             'contact_email' => 'contact@chicory-computer-service.com',
-            'tiktok_url' => 'https://www.tiktok.com/@chicorycomputerservice',
+            'tiktok_url' => 'https://www.tiktok.com/@papafaye025',
             'facebook_url' => 'https://www.facebook.com/chicorycomputerservice',
             'maps_embed_url' => 'https://www.google.com/maps?q=Djolof+Chicken+Keur+Massar&output=embed',
             'maps_directions_url' => 'https://maps.google.com/?q=Djolof+Chicken+Keur+Massar',
         ]);
+    }
+
+    public function getTiktokUrlAttribute(?string $value): ?string
+    {
+        return $this->normalizeExternalUrl($value);
+    }
+
+    public function getFacebookUrlAttribute(?string $value): ?string
+    {
+        return $this->normalizeExternalUrl($value);
+    }
+
+    public function getMapsDirectionsUrlAttribute(?string $value): ?string
+    {
+        return $this->normalizeExternalUrl($value);
+    }
+
+    private function normalizeExternalUrl(?string $value): ?string
+    {
+        $url = trim((string) $value);
+        if ($url === '' || $url === '#') {
+            return $value;
+        }
+
+        if (! preg_match('#^https?://#i', $url)) {
+            return 'https://' . ltrim($url, '/');
+        }
+
+        return $url;
     }
 }
