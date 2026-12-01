@@ -21,7 +21,7 @@ class DatabaseSeeder extends Seeder
                 'phone_call' => '+221 70 545 05 32',
                 'whatsapp_number' => '221705450532',
                 'contact_email' => 'contact@chicory-computer-service.com',
-                'tiktok_url' => 'https://www.tiktok.com/@chicorycomputerservice',
+                'tiktok_url' => 'https://www.tiktok.com/@papafaye025',
                 'facebook_url' => 'https://www.facebook.com/profile.php?id=61574137641285',
                 'maps_embed_url' => 'https://www.google.com/maps?q=Djolof+Chicken+Keur+Massar&output=embed',
                 'maps_directions_url' => 'https://maps.google.com/?q=Djolof+Chicken+Keur+Massar',
